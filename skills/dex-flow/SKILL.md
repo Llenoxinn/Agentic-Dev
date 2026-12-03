@@ -56,7 +56,7 @@ After a feature or milestone, explain in plain language what was built and how t
 - One commit, one thing, and it leaves the project passing its checks. A change and the doc update it needs go together.
 - Keep structural changes (refactor, rename) in separate commits from behavior changes.
 - Conventional Commits: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`.
-- Commit only after green checks, in a command that stops on failure (`&&`, or `if ($?)` in Windows PowerShell).
+- Commit only after green checks, in a command that stops on failure (`&&` in bash, `if ($?)` in Windows PowerShell 5.1).
 - No secrets, keys or `.env` files. No build output, and no binary over 1 MB without asking. Check `git status` first.
 - Never push, force-push, tag, release or deploy unless asked in this conversation.
 
