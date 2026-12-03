@@ -6,11 +6,12 @@ A learning repo for agentic development: small, personal agent skills that I cal
 
 | Skill | What it does | Tools |
 |---|---|---|
+| [`/dex-init`](skills/dex-init/SKILL.md) | Drafts a short `AGENTS.md`, `CLAUDE.md` and devlog for a repo | Claude Code, Antigravity |
 | [`/dex-flow`](skills/dex-flow/SKILL.md) | My working rules: queue, spec, plan and wait, verify, git, handoff | Claude Code, Antigravity |
 | [`/dex-tdd`](skills/dex-tdd/SKILL.md) | Test-driven loop that pauses after every failing test | Claude Code, Antigravity |
 | [`/dex-orchestrate`](skills/dex-orchestrate/SKILL.md) | Splits work and picks a model and effort for each subagent | Claude Code only |
 
-Typical use: `/dex-flow` first, then add `/dex-tdd` for logic and bug fixes, or `/dex-orchestrate` for work with several parts.
+Typical use: `/dex-init` once in a new repo. In later sessions, `/dex-flow` first, then add `/dex-tdd` for logic and bug fixes, or `/dex-orchestrate` for work with several parts.
 
 ## Install (Windows)
 
@@ -18,6 +19,7 @@ Each skill folder is linked into the tool's skills folder, so the copy in this r
 
 ```powershell
 $targets = @{
+  "dex-init"        = "$HOME\.claude\skills", "$HOME\.gemini\config\skills"
   "dex-flow"        = "$HOME\.claude\skills", "$HOME\.gemini\config\skills"
   "dex-tdd"         = "$HOME\.claude\skills", "$HOME\.gemini\config\skills"
   "dex-orchestrate" = "$HOME\.claude\skills"
