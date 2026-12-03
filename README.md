@@ -23,14 +23,17 @@ $targets = @{
   "dex-orchestrate" = "$HOME\.claude\skills"
 }
 foreach ($name in $targets.Keys) {
+  if (-not (Test-Path "skills\$name\SKILL.md")) { throw "Run this from the repo root." }
   foreach ($root in $targets[$name]) {
+    New-Item -ItemType Directory -Force -Path $root | Out-Null
     $link = Join-Path $root $name
-    if (-not (Test-Path $link)) { New-Item -ItemType Junction -Path $link -Target "$PWD\skills\$name" | Out-Null }
+    if (Test-Path $link) { "already exists, left alone: $link" }
+    else { New-Item -ItemType Junction -Path $link -Target "$PWD\skills\$name" | Out-Null; "linked: $link" }
   }
 }
 ```
 
-Start a new session afterwards. Moving or renaming this folder breaks the links.
+Start a new session afterwards. Moving or renaming this folder breaks the links. To repair one, remove the old link with `cmd /c rmdir "<link path>"` (this removes only the link), then run the script again.
 
 Claude Code honors `disable-model-invocation: true`, so these load only when called. In Antigravity, "only when asked by name" is an instruction in the description, not a guarantee.
 
