@@ -1,0 +1,76 @@
+# Agentic Dev
+
+A learning repo for agentic development: small, personal agent skills that I call into a project so the AI follows my workflow.
+
+## Skills
+
+| Skill | What it does | Tools |
+|---|---|---|
+| [`/dex-flow`](skills/dex-flow/SKILL.md) | My working rules: queue, spec, plan and wait, verify, git, handoff | Claude Code, Antigravity |
+| [`/dex-tdd`](skills/dex-tdd/SKILL.md) | Test-driven loop that pauses after every failing test | Claude Code, Antigravity |
+| [`/dex-orchestrate`](skills/dex-orchestrate/SKILL.md) | Splits work and picks a model and effort for each subagent | Claude Code only |
+
+Typical use: `/dex-flow` first, then add `/dex-tdd` for logic and bug fixes, or `/dex-orchestrate` for work with several parts.
+
+## Install (Windows)
+
+Each skill folder is linked into the tool's skills folder, so the copy in this repo is the only one to edit. Run in PowerShell from the repo root:
+
+```powershell
+$targets = @{
+  "dex-flow"        = "$HOME\.claude\skills", "$HOME\.gemini\config\skills"
+  "dex-tdd"         = "$HOME\.claude\skills", "$HOME\.gemini\config\skills"
+  "dex-orchestrate" = "$HOME\.claude\skills"
+}
+foreach ($name in $targets.Keys) {
+  foreach ($root in $targets[$name]) {
+    $link = Join-Path $root $name
+    if (-not (Test-Path $link)) { New-Item -ItemType Junction -Path $link -Target "$PWD\skills\$name" | Out-Null }
+  }
+}
+```
+
+Start a new session afterwards. Moving or renaming this folder breaks the links.
+
+Claude Code honors `disable-model-invocation: true`, so these load only when called. In Antigravity, "only when asked by name" is an instruction in the description, not a guarantee.
+
+## Orchestrator tiers
+
+| Tier | Model | Effort | API price per 1M tokens, input / output |
+|---|---|---|---|
+| scout, reviewer | Haiku | low, medium | $0.10 / $0.50 (Haiku 5.5, prompts up to 100K) |
+| worker | Sonnet | medium | $2 / $10 (Sonnet 5.5) |
+| expert | Opus | high | $4 / $20 (Opus 5.5) |
+| top, on approval | Fable | high | $8 / $40 (Fable 5.2) |
+
+Prices are Anthropic API list prices as cached on 2026-11-03; subscription usage limits are counted differently. Subagents start without your conversation, so delegating small tasks can cost more than doing them directly. The orchestrator cannot change the main session's model: use `/model` for that.
+
+## Terms
+
+| Term | Meaning |
+|---|---|
+| Agentic development | AI reads, edits and runs code in a loop while you direct and verify it |
+| TDD | Write a failing test (red), make it pass (green), tidy up (refactor) |
+| SDD | Spec-driven development: agree on a written spec before code |
+| Context engineering | Choosing what the AI sees and leaving out the rest |
+| `AGENTS.md` | Rules and facts for one repo |
+| Skill | A reusable procedure in a `SKILL.md` file |
+| Subagent | A helper agent with its own context |
+| Orchestrator | The agent that splits work, delegates it and checks the results |
+| Hook | A script that runs automatically on an agent event |
+
+## Learn from
+
+- [mattpocock/skills](https://github.com/mattpocock/skills): small skills, including `grilling` and `tdd`
+- [obra/superpowers](https://github.com/obra/superpowers): design approval before code
+- [anthropics/skills](https://github.com/anthropics/skills): skill template and examples
+- [github/spec-kit](https://github.com/github/spec-kit) and [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec): spec-driven development
+- [agentsmd/agents.md](https://github.com/agentsmd/agents.md): the `AGENTS.md` format
+- [MountainUnicorn/add](https://github.com/MountainUnicorn/add): a larger agent-driven workflow
+- [aridiosilva/TDD](https://github.com/aridiosilva/TDD): TDD study notes
+- [Claude Code skills docs](https://code.claude.com/docs/en/skills)
+- [Kent Beck, Augmented Coding: Beyond the Vibes](https://newsletter.kentbeck.com/p/augmented-coding-beyond-the-vibes)
+
+## Status
+
+Early baseline. The skills have not yet been proven on real project work.
