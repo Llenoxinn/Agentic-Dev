@@ -1,5 +1,12 @@
 # Devlog
 
+## 2026-12-04, later (Claude Sonnet 5.5, reviewer Claude Haiku)
+
+- **Done:** added `dex-init` (spec in `docs/specs/dex-init.md`). Reviewed `README.md` with `dex-orchestrate`: all links passed; fixed the install script and small wording gaps.
+- **Stopped at:** `dex-tdd` practice still paused at the draw test in `practice/rps` (uncommitted).
+- **Open:** try `dex-init` on a repo with no `AGENTS.md`; check that Antigravity lists the skills.
+- **Next:** use the skills on real project work.
+
 ## 2026-12-04 (Claude Sonnet 5.5)
 
 - **Done:** `dex-flow` and `dex-tdd` written, linked into Claude Code and Antigravity, committed and pushed. Added `dex-orchestrate` (Claude Code only), `README.md`, `AGENTS.md`, `CLAUDE.md`, `.gitignore` and this log.
