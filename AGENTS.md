@@ -4,7 +4,7 @@ Rules for any agent working in this repo. General working habits live in `skills
 
 ## Project
 
-A learning repo for agentic development. It holds personal agent skills in `skills/<name>/SKILL.md`, linked into Claude Code and Antigravity (see `README.md`). Session log: `docs/devlog.md`.
+A learning repo for agentic development. It holds personal agent skills in `skills/<name>/SKILL.md`, linked into Claude Code and, for most skills, Antigravity (see `README.md`). Session log: `docs/devlog.md`.
 
 ## Check
 
