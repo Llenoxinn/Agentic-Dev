@@ -20,7 +20,7 @@ One question at a time, each with your recommended answer, at most 5. Typical ga
 
 The output is the whole template with every `{{...}}` replaced.
 
-- **Keep every section and every rule (M1-M3, W1-W9, G1-G11), in order and in the template's wording.** Never shorten, merge, summarize or drop one, even if `dex-flow` or another skill says the same. This file must work in tools that have no skills.
+- **Keep every section and every rule (M1-M3, W1-W10, G1-G11), in order and in the template's wording.** Never shorten, merge, summarize or drop one, even if `dex-flow` or another skill says the same. This file must work in tools that have no skills.
 - **Make each placeholder specific to this repo.** Name its real files, folders, classes, commands and failure risks. If something does not exist yet, say so in the sentence ("none yet") instead of deleting the rule. Never name a file such as `PLAN.md` or `DESIGN.md` that is not in the repo.
 - **Project paragraph:** detailed, not a tagline. Name in bold, solo or team, owner and repo URL, what it is, how it works from the user's side, then pointers to plan, design and devlog files, then the stack and targets.
 - **Commands:** run only test and lint, if they are local and safe. Mark every command you did not run "not verified". Never install, start a server, deploy, publish or run migrations to verify one.
