@@ -7,7 +7,7 @@ A learning repo for agentic development: small, personal agent skills that I cal
 | Skill | What it does | Tools |
 |---|---|---|
 | [`/dex-init`](skills/dex-init/SKILL.md) | Writes a comprehensive `AGENTS.md` from [a fixed template](skills/dex-init/template.md), plus `CLAUDE.md` and a devlog | Claude Code, Antigravity |
-| [`/dex-flow`](skills/dex-flow/SKILL.md) | My working rules: queue, spec, plan and wait, verify, git, handoff | Claude Code, Antigravity |
+| [`/dex-flow`](skills/dex-flow/SKILL.md) | My working rules: queue, spec, plan and wait, verify, branch to merge gates, handoff | Claude Code, Antigravity |
 | [`/dex-tdd`](skills/dex-tdd/SKILL.md) | Test-driven loop that pauses after every failing test | Claude Code, Antigravity |
 | [`/dex-orchestrate`](skills/dex-orchestrate/SKILL.md) | Splits work and picks a model and effort for each subagent | Claude Code only |
 
