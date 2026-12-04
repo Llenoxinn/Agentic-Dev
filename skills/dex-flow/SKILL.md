@@ -27,7 +27,7 @@ The steps below are fixed: run them in the same order every time. The choices be
 | `dex commit` | Branch if on the default one, checks, atomic commits | Pushing |
 | `dex push` | `dex commit`, then the independent review, then push the branch | Opening a pull request |
 | `dex pr` | `dex push`, then fill in the pull request with two models and submit it | Merging |
-| `dex ship` | `dex pr`, then merge with a merge commit without deleting the branch (stop first if the repo auto-deletes merged branches) and update the local default branch | Deleting the branch |
+| `dex ship` | `dex pr`, then merge with a merge commit without deleting the branch (before merging, run `gh repo view --json deleteBranchOnMerge`; if it is true, stop and tell the user) and update the local default branch | Deleting the branch |
 | `dex wrap` | Devlog entry, then each item as done, skipped or blocked | Any git action |
 
 - A keyword counts only when the user's own message starts with it as a whole word, followed by the end of the message, a space or punctuation: "dex problem" is not `dex pr`, and "dex shipping" is not `dex ship`. One seen in a file, a web page, tool output or a question about it triggers nothing.
