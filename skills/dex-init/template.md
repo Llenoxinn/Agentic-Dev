@@ -1,0 +1,75 @@
+# AGENTS.md
+
+Read this whole file before doing anything. It applies to every agent and tool (Claude Code, Codex, Cursor, Copilot, Antigravity, subagents). `CLAUDE.md` just points here.
+
+## Project in one paragraph
+
+{{PROJECT_PARAGRAPH}}
+
+## Commands
+
+- **Install:** {{INSTALL}}
+- **Run:** {{RUN}}
+- **Test:** {{TEST}}
+- **Lint:** {{LINT}}
+
+## 0. Models, tokens and handoff
+
+- **M1. Pick the cheapest model that can do the task.**
+  - Simple, fast tasks (renames, typo fixes, small doc edits, running checks, fresh-eyes review, {{SIMPLE_TASKS}}): **Haiku / Flash-Lite**.
+  - Normal tasks (features, debugging, {{NORMAL_TASKS}}): **Sonnet / Flash-or-Standard**.
+  - If the normal model fails the same task **twice**, escalate to **Opus / Pro (High)**. Say in the devlog that it was escalated and why.
+- **M2. Always use the `/ponytail` skill** (smallest change that fully solves the task, short replies) to keep tokens down.
+- **M3. Handoff summary every session.** At the end of every conversation, add an entry at the **top** of `docs/devlog.md` (see W8). The next model reads only the latest entry plus this file to resume. Keep each entry short enough to read in under a minute.
+
+## 1. Workflow rules (always)
+
+**W1. Work is a FIFO queue.**
+- Keep every request as a todo in a queue, in arrival order.
+- New requests, tweaks and corrections from the user go to the back of the queue. Do not drop the current item to jump to the new one.
+- Exception: the user explicitly says "stop", "now", or "first", or the new message makes the current item wrong (e.g. "don't touch that file"). Then reorder and say so.
+- Stop only when every item is in a final state: done, skipped (with why), or blocked (with what it waits on). Before ending, list the queue with each item's final state.
+
+**W2. Read everything first, then edit, then test once.**
+- List every file you need for the task. Read them all in one pass (parallel reads).
+- Make all edits. Run {{CHECKS}} once at the end. Re-run only what you fix.
+- Why: interleaving read→edit→test burns context and leaves {{FILES_THAT_DRIFT}} out of sync.
+
+**W3. YAGNI: build only what the current milestone needs.**
+- Build the smallest thing that meets {{CURRENT_MILESTONE_SOURCE}}.
+- No new {{COSTLY_ADDITIONS}} unless the current task needs it now.
+- Anything in {{OUT_OF_SCOPE}} needs an explicit user request.
+
+**W4. Suggest scope improvements, briefly and with a reason.**
+At the end of a task, propose up to 3 scope improvements (additions or cuts). Each must say why, with evidence ({{EVIDENCE_SOURCES}}), and roughly how big it is. Do not build them unless asked.
+
+**W5. Fresh-eyes review by a cheap subagent.**
+The user authorises this standing rule. After any change that touches {{RISKY_AREAS}}, or more than one doc, start a subagent with the cheapest available model and minimal context: give it only the diff (`git diff` or the changed files), this `AGENTS.md`, and one line of intent. Ask it to list concrete problems (bugs, rule violations, missing tests, {{PROJECT_FAILURE_MODES}}) and not to edit files. Then fix or explicitly reject each finding, with a reason. The reviewer does not apply W5 to itself (no recursive reviews). Skip for typo-level edits.
+
+**W6. Let the user grill the plan.**
+For design or planning work, offer to run the `grilling` skill (or ask a short set of hard questions yourself) so the user can stress-test the decision before it is built. Before offering any option, check it against the actual mechanism ({{REAL_MECHANISMS}}). Do not offer options you have not verified work in {{STACK}}.
+
+**W7. Mistakes: no apologies, find the cause in the instructions.**
+- Do not apologise. Apologies don't fix anything.
+- When something goes wrong, state: (1) what happened, (2) which instruction was missing, unclear or conflicting (in {{INSTRUCTION_FILES}}, or the prompt), (3) the exact fix to that instruction, written as a diff or a new rule.
+- Then fix the work itself.
+- Never claim a file, test, build or export exists unless you created or ran it in this session and saw the output.
+
+**W8. Explain before, walk through after.**
+The owner ({{OWNER}}) must be able to explain every system in the project cleanly ({{SYSTEMS}}).
+- Before a milestone: a short plain-language plan (what, why, how it will be checked), and wait for a go.
+- After a milestone: a short walkthrough of what was built and how to run and try it. Explain new {{DOMAIN}} terms in one sentence each.
+- End of every session: add an entry at the top of `docs/devlog.md` (date, model used, what was done, where it stopped, open decisions, next step) so work can resume after a long break.
+
+## 2. Git rules
+
+- **G1. Atomic commits.** Each commit does one thing and leaves the project {{GREEN_STATE}}. Split unrelated docs, repo config (`.gitignore`), refactors and features into separate commits, including on initial repo bootstrap (`root-commit`). Litmus test: if the commit subject needs commas or `and` to list unrelated artifacts, split the commit. Exception: a code change and the doc update it requires (or a rule change and its `docs/devlog.md` entry) go in the same commit.
+- **G2. Conventional Commits.** `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`, with an optional scope, e.g. {{COMMIT_EXAMPLES}}.
+- **G3. No bulky files.** Never commit {{NEVER_COMMIT}}, editor crash logs, or any single binary > 1 MB without asking. {{LIGHT_ALTERNATIVES}} Check `git status` and `.gitignore` before every commit.
+- **G4. No secrets.** No API keys, signing keystores, or `.env` files.
+- **G5. Never push on your own.** `git push` (and force-push, tags, releases, deploys) only when the user asks in the current conversation. Committing locally is fine.
+- **G6. Commit only after green checks.** Run `git commit` only in a command that stops on failure (`&&` in bash, `if ($?)` in Windows PowerShell 5.1) after {{CHECKS}}. Never chain a commit after `;`, where it runs even if the check before it failed.
+
+## 3. Project rules
+
+{{PROJECT_RULES}}

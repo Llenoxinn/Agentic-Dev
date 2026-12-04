@@ -2,23 +2,23 @@
 
 ## Goal
 
-Calling `/dex-init` in a repo produces a short, accurate `AGENTS.md`, so general habits are no longer copied by hand into every project.
+Calling `/dex-init` in a repo produces a comprehensive, accurate `AGENTS.md` in the same format as the owner's hand-written ones, so it no longer has to be written by hand.
 
 ## Expected behavior
 
 1. Reads the repo first (README, manifest files, folder layout, existing agent files, git log) and does not ask what it can find there.
 2. Asks only what it cannot find, one question at a time, each with a recommended answer, at most 5.
 3. Shows the draft and waits for "go" before writing.
-4. The draft `AGENTS.md` has: project summary, stack, run and test commands, project-only rules, things not to touch. It stays under about 60 lines.
-5. General habits already in `dex-flow` are not repeated.
+4. The draft fills `skills/dex-init/template.md`: project paragraph, commands, model rules M1-M3, workflow rules W1-W8, git rules G1-G6 and detailed project rules. No length limit.
+5. Every template rule is kept and made specific to the repo, even where `dex-flow` says the same.
 6. A command is listed as working only if it was run. Otherwise it is marked "not verified".
 7. Also creates `CLAUDE.md` (a pointer to `AGENTS.md`) and `docs/devlog.md`, if missing.
 8. If `AGENTS.md` or `CLAUDE.md` already exists, it proposes changes as a diff and never overwrites.
 9. Commits nothing.
 
-## Trade-off
+## Changed after first use
 
-Because the draft does not repeat `dex-flow`, tools without that skill (such as Codex or Cursor here) will not get those habits from `AGENTS.md`.
+The first version kept the file under about 60 lines and left general habits to `dex-flow`. In real use the output had no model, workflow or git rules, so it did not match the owner's format. The trade now is a longer file that works in tools without skills.
 
 ## Out of scope
 

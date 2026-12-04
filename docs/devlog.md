@@ -1,5 +1,12 @@
 # Devlog
 
+## 2026-12-04, midday (Claude Sonnet 5.5)
+
+- **Done:** first real use of `dex-init` produced a thin `AGENTS.md`. Rewrote it to fill a full template (`skills/dex-init/template.md`: M1-M3, W1-W8, G1-G6, project rules).
+- **Stopped at:** `dex-tdd` practice still paused in `practice/rps` (uncommitted).
+- **Open:** check that Antigravity lists the skills.
+- **Next:** rerun `dex-init` on the repo that got the thin file and compare with the template.
+
 ## 2026-12-04, later (Claude Sonnet 5.5, reviewer Claude Haiku)
 
 - **Done:** added `dex-init` (spec in `docs/specs/dex-init.md`). Reviewed `README.md` with `dex-orchestrate`: all links passed; fixed the install script and small wording gaps.

@@ -1,6 +1,6 @@
 ---
 name: dex-init
-description: Dexter's repo setup that drafts a short AGENTS.md, CLAUDE.md pointer and devlog. Use only when the user asks for dex-init by name.
+description: Dexter's repo setup that writes a comprehensive AGENTS.md from a fixed template (models, workflow, git and project rules), plus CLAUDE.md and a devlog. Use only when the user asks for dex-init by name.
 disable-model-invocation: true
 ---
 
@@ -10,25 +10,29 @@ Set up agent instructions for the current repo. Commit nothing.
 
 ## 1. Read first
 
-Look at the README, manifest and build files, folder layout, CI config, existing agent files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.agents/`, `.cursor/`) and recent git log. Never ask what you can find here. Do not open secret files such as `.env`.
+Read [template.md](template.md) in this skill's folder. Then look at the repo: README, plan and design docs, manifest and build files, source layout, CI config, existing agent files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.agents/`, `.cursor/`), `.gitignore` and recent git log. Never ask what you can find here. Do not open secret files such as `.env`.
 
 ## 2. Ask what is missing
 
-One question at a time, each with your recommended answer, at most 5. Typical gaps: what the project is for, what is out of scope, what must not be touched, how the user tests it by hand. Skip questions the repo already answers.
+One question at a time, each with your recommended answer, at most 5. Typical gaps: what the project is for, solo or team, what is out of scope, what must not be touched, the intended look and feel. Skip questions the repo already answers.
 
-## 3. Draft, then wait
+## 3. Fill the template
 
-Show the full draft, or a diff for any instruction file that already exists, and wait for "go". Keep `AGENTS.md` under about 60 lines:
+The output is the whole template with every `{{...}}` replaced.
 
-- **Project:** one paragraph, plus the stack.
-- **Commands:** install, run, test and lint. Run only test and lint, if they are local and safe, and report the result. Mark every command you did not run "not verified". Never install, start a server, deploy, publish or run migrations to verify one.
-- **Project rules:** only constraints specific to this repo, each one something an agent could get wrong.
-- **Do not touch:** generated, vendored or sensitive paths.
-- **Pointers:** links to existing plan, design and devlog files. Link, do not copy.
+- **Keep every section and every rule (M1-M3, W1-W8, G1-G6), in order and in the template's wording.** Never shorten, merge, summarize or drop one, even if `dex-flow` or another skill says the same. This file must work in tools that have no skills.
+- **Make each placeholder specific to this repo.** Name its real files, folders, classes, commands and failure risks. If something does not exist yet, say so in the sentence ("none yet") instead of deleting the rule. Never name a file such as `PLAN.md` or `DESIGN.md` that is not in the repo.
+- **Project paragraph:** detailed, not a tagline. Name in bold, solo or team, owner and repo URL, what it is, how it works from the user's side, then pointers to plan, design and devlog files, then the stack and targets.
+- **Commands:** run only test and lint, if they are local and safe. Mark every command you did not run "not verified". Never install, start a server, deploy, publish or run migrations to verify one.
+- **Project rules:** numbered `**P1. Title.**`, each with a concrete explanation, usually 6 to 10. Consider, where they apply: runtime and architecture boundaries, how core logic is tested, the single source of truth, domain invariants and why they exist, docs follow code, licences, authorship, visual or writing style, scope limits, paths not to touch. Do not invent constraints: base each on the repo or an answer.
 
-Leave out general working habits. Those live in `dex-flow`.
+There is no length limit. Before showing the draft, check that no `{{` remains and all rule numbers are present.
 
-## 4. Write
+## 4. Draft, then wait
+
+Show the full draft, or a diff for any instruction file that already exists, and wait for "go". When updating an existing `AGENTS.md`, keep its project-specific rules unless the user agrees to remove them.
+
+## 5. Write
 
 After "go":
 
@@ -36,8 +40,8 @@ After "go":
 - `CLAUDE.md` containing only: `Read and follow [AGENTS.md](AGENTS.md). It is the single source of rules for this repo.`
 - `docs/devlog.md`, only if missing, with a first entry: date, model, what was set up, next step.
 
-Never overwrite an existing `AGENTS.md` or `CLAUDE.md`: apply only the approved diff. If a devlog exists, add the new entry at the top and leave older entries alone.
+Never overwrite an existing `AGENTS.md` or `CLAUDE.md`: apply only the approved diff. If a devlog exists, add the new entry at the top and leave older entries alone. If the repo keeps agent files local-only, keep them that way.
 
-## 5. Report
+## 6. Report
 
 List the files created or changed, the commands run with their results, and what is still unverified.
