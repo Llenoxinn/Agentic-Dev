@@ -6,8 +6,8 @@ A learning repo for agentic development: small, personal agent skills that I cal
 
 | Skill | What it does | Tools |
 |---|---|---|
-| [`/dex-init`](skills/dex-init/SKILL.md) | Writes a comprehensive `AGENTS.md` from [a fixed template](skills/dex-init/template.md), plus `CLAUDE.md` and a devlog | Claude Code, Antigravity |
-| [`/dex-flow`](skills/dex-flow/SKILL.md) | My working rules: queue, spec, plan and wait, verify, git, handoff | Claude Code, Antigravity |
+| [`/dex-init`](skills/dex-init/SKILL.md) | Writes a comprehensive `AGENTS.md` from [a fixed template](skills/dex-init/template.md), plus `CLAUDE.md`, a devlog, and GitHub issue and pull request templates with labels | Claude Code, Antigravity |
+| [`/dex-flow`](skills/dex-flow/SKILL.md) | My working rules: queue, spec, plan and wait, verify, branch to merge gates, handoff | Claude Code, Antigravity |
 | [`/dex-tdd`](skills/dex-tdd/SKILL.md) | Test-driven loop that pauses after every failing test | Claude Code, Antigravity |
 | [`/dex-orchestrate`](skills/dex-orchestrate/SKILL.md) | Splits work and picks a model and effort for each subagent | Claude Code only |
 
@@ -38,6 +38,14 @@ foreach ($name in $targets.Keys) {
 Start a new session afterwards. Moving or renaming this folder breaks the links. To repair one, remove the old link with `cmd /c rmdir "<link path>"` (this removes only the link), then run the script again.
 
 Claude Code honors `disable-model-invocation: true`, so these load only when called. In Antigravity, "only when asked by name" is an instruction in the description, not a guarantee.
+
+## Update other projects
+
+Paste [this prompt](prompts/update-project.md) into a session in any project to bring it to the current setup.
+
+## Local-only agent files
+
+`AGENTS.md`, `CLAUDE.md`, `.remember/`, agent folders and `docs/devlog.md` are kept out of commits by the global ignore file, `~/.config/git/ignore`, so no repo's `.gitignore` has to name them. They are not backed up on GitHub, and `git clean -x` deletes them. Ignoring does not untrack files already committed or remove them from history.
 
 ## Orchestrator tiers
 

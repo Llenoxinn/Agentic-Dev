@@ -20,7 +20,7 @@ One question at a time, each with your recommended answer, at most 5. Typical ga
 
 The output is the whole template with every `{{...}}` replaced.
 
-- **Keep every section and every rule (M1-M3, W1-W8, G1-G6), in order and in the template's wording.** Never shorten, merge, summarize or drop one, even if `dex-flow` or another skill says the same. This file must work in tools that have no skills.
+- **Keep every section and every rule (M1-M3, W1-W9, G1-G11), in order and in the template's wording.** Never shorten, merge, summarize or drop one, even if `dex-flow` or another skill says the same. This file must work in tools that have no skills.
 - **Make each placeholder specific to this repo.** Name its real files, folders, classes, commands and failure risks. If something does not exist yet, say so in the sentence ("none yet") instead of deleting the rule. Never name a file such as `PLAN.md` or `DESIGN.md` that is not in the repo.
 - **Project paragraph:** detailed, not a tagline. Name in bold, solo or team, owner and repo URL, what it is, how it works from the user's side, then pointers to plan, design and devlog files, then the stack and targets.
 - **Commands:** run only test and lint, if they are local and safe. Mark every command you did not run "not verified". Never install, start a server, deploy, publish or run migrations to verify one.
@@ -40,8 +40,20 @@ After "go":
 - `CLAUDE.md` containing only: `Read and follow [AGENTS.md](AGENTS.md). It is the single source of rules for this repo.`
 - `docs/devlog.md`, only if missing, with a first entry: date, model, what was set up, next step.
 
-Never overwrite an existing `AGENTS.md` or `CLAUDE.md`: apply only the approved diff. If a devlog exists, add the new entry at the top and leave older entries alone. If the repo keeps agent files local-only, keep them that way.
+Never overwrite an existing `AGENTS.md` or `CLAUDE.md`: apply only the approved diff. If a devlog exists, add the new entry at the top and leave older entries alone.
 
-## 6. Report
+**Keep these files local.** Before writing them, make sure they are ignored by `~/.config/git/ignore` or `.git/info/exclude`, and confirm with `git check-ignore -v AGENTS.md`. Do not list them in `.gitignore`. If `.gitignore` already names them, or git already tracks them, show the cleanup and wait: back the files up outside the repo, then untrack with `git rm --cached`. Warn that pulling or switching to a commit that removes a tracked file can delete the local copy, so restore from the backup afterward, and that old commits still contain the files. Never rewrite history unless the user asks.
+
+## 6. GitHub templates and labels
+
+For a repo with a GitHub remote, or when the user wants one:
+
+1. Propose `.github/` files from this skill's [github](github) folder: `ISSUE_TEMPLATE/1-bug.yml`, `ISSUE_TEMPLATE/2-feature.yml`, `ISSUE_TEMPLATE/config.yml`, `pull_request_template.md` and `CONTRIBUTING.md`. Replace `{{PROJECT}}` with the project name, `{{CHECK_COMMAND}}` with the real test or check command from `AGENTS.md`, and `{{SENSITIVE_DATA}}` with what must never be posted (secrets, keys, personal data and anything specific to this repo). If the repo has older templates that these replace, show their removal in the diff. Never overwrite an existing file: show a diff.
+2. Compare the repo's labels (`gh label list`) with [github/labels.md](github/labels.md) and show which would be added.
+3. Wait for "go" on the files. For the labels, ask: "Should I create these, or will you?"
+
+Templates take effect on GitHub only after they reach the default branch, through the usual branch and pull request.
+
+## 7. Report
 
 List the files created or changed, the commands run with their results, and what is still unverified.
