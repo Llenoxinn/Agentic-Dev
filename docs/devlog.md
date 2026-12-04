@@ -1,5 +1,12 @@
 # Devlog
 
+## 2026-12-04, afternoon, second pass (Claude Sonnet 5.5, reviewer Claude Haiku)
+
+- **Done:** fixed all eight review findings. Added two-model filling of issues and pull requests, GitHub templates and standard labels to `dex-init`, and templates for this repo, all on `feat/branch-pr-gates`.
+- **Stopped at:** branch not merged; pull request and labels wait for the owner's choice of who creates them.
+- **Open:** second review findings; `dex-tdd` practice still paused in `practice/rps` (uncommitted).
+- **Next:** open the pull request, then decide the merge.
+
 ## 2026-12-04, afternoon (Claude Sonnet 5.5)
 
 - **Done:** added branch, checks, independent review and user-approved merge gates to `dex-flow` and to the `dex-init` template (W9, G7-G9), on branch `feat/branch-pr-gates`.
