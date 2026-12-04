@@ -15,6 +15,7 @@ Calling `/dex-init` in a repo produces a comprehensive, accurate `AGENTS.md` in 
 7. Also creates `CLAUDE.md` (a pointer to `AGENTS.md`) and `docs/devlog.md`, if missing.
 8. If `AGENTS.md` or `CLAUDE.md` already exists, it proposes changes as a diff and never overwrites.
 9. Commits nothing.
+10. For GitHub repos, proposes issue templates, a pull request template and a contributing guide from `skills/dex-init/github/`, and asks who creates the missing labels.
 
 ## Changed after first use
 

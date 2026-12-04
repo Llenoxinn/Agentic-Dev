@@ -42,6 +42,16 @@ After "go":
 
 Never overwrite an existing `AGENTS.md` or `CLAUDE.md`: apply only the approved diff. If a devlog exists, add the new entry at the top and leave older entries alone. If the repo keeps agent files local-only, keep them that way.
 
-## 6. Report
+## 6. GitHub templates and labels
+
+For a repo with a GitHub remote, or when the user wants one:
+
+1. Propose `.github/` files from this skill's [github](github) folder: `ISSUE_TEMPLATE/bug_report.md`, `ISSUE_TEMPLATE/feature_request.md`, `ISSUE_TEMPLATE/visual_ui_bug.md` (only if the project has an interface), `pull_request_template.md` and `CONTRIBUTING.md`. Replace every `{{...}}` from the repo. Never overwrite an existing file: show a diff.
+2. Compare the repo's labels (`gh label list`) with [github/labels.md](github/labels.md) and show which would be added.
+3. Wait for "go" on the files. For the labels, ask: "Should I create these, or will you?"
+
+Templates take effect on GitHub only after they reach the default branch, through the usual branch and pull request.
+
+## 7. Report
 
 List the files created or changed, the commands run with their results, and what is still unverified.
