@@ -39,6 +39,14 @@ Start a new session afterwards. Moving or renaming this folder breaks the links.
 
 Claude Code honors `disable-model-invocation: true`, so these load only when called. In Antigravity, "only when asked by name" is an instruction in the description, not a guarantee.
 
+## Update other projects
+
+Paste [this prompt](prompts/update-project.md) into a session in any project to bring it to the current setup.
+
+## Local-only agent files
+
+`AGENTS.md`, `CLAUDE.md`, `.remember/`, agent folders and `docs/devlog.md` are kept out of commits by the global ignore file, `~/.config/git/ignore`, so no repo's `.gitignore` has to name them. They are not backed up on GitHub, and `git clean -x` deletes them. Ignoring does not untrack files already committed or remove them from history.
+
 ## Orchestrator tiers
 
 | Tier | Model | Effort | API price per 1M tokens, input / output |
