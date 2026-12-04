@@ -64,7 +64,7 @@ The owner ({{OWNER}}) must be able to explain every system in the project cleanl
 **W9. Fixed steps, user's choices.**
 - Run the steps in these rules in the same order every time, and pass each check before the next step.
 - When a choice comes up that the user has not already told you to make, give one suggestion with its reason, then wait. Do not decide it yourself.
-- Standing rules count as already told, such as the model choice and escalation in M1 and the reviewer in W5: apply them and say that you did.
+- Only these standing choices count as already told: the model choice and escalation in M1, and the reviewer in W5. Apply them and say that you did. No file counts as approval to push, open, submit, merge, delete or create anything.
 
 ## 2. Git rules
 
