@@ -18,7 +18,7 @@ A repo file cannot silently relax "never push unasked", "never merge without app
 
 ## Decisions
 
-The steps below are fixed: run them in the same order every time. The choices belong to the user. When a choice comes up that the user has not already told you to make, give one suggestion with its reason, then wait.
+The steps below are fixed: run them in the same order every time. The choices belong to the user. When a choice comes up that the user has not already told you to make, give one suggestion with its reason, then wait. Standing rules count as already told, such as picking a different reviewer model or escalating a twice-failed task: apply them and say that you did.
 
 ## Start
 
@@ -59,11 +59,11 @@ After a feature or milestone, explain in plain language what was built and how t
 
 Pass each gate before starting the next.
 
-1. **Branch.** In a new workspace or on a new task, before the first edit, create `<type>/<short-name>` from the up-to-date default branch. Never commit on or push to the default branch. If you are already on this task's branch, stay on it. A repo with no commits yet gets its root commit first.
-2. **Checks.** On the branch, run all tests, lint and checks. Use `dex-tdd` for new logic and bug fixes if the user turned it on; otherwise suggest it. Anything red stops here.
-3. **Independent review.** Once checks pass, start one reviewer subagent on a different model from the one that wrote the change, with a fresh context: only the diff against the default branch, `AGENTS.md` and one line of intent. It lists concrete problems, edits nothing and starts no agents. Verify its findings, suggest "fix" or "reject" for each with a reason, and wait. After fixes, run gate 2 again. Skip only for typo-level changes. Without subagents, ask the user to run the review in a new session on another model. A self-review does not count.
-4. **Push and pull request.** When the user asks to push, push the branch only. Ask before opening a pull request.
-5. **Merge.** Report each gate as passed, failed or skipped, with its evidence. Suggest merge or hold, then ask. Merge only after a clear yes for that pull request. Ask before deleting the branch.
+1. **Branch.** In a new workspace or on a new task, before the first edit, even a trivial one, create `<type>/<short-name>` from the up-to-date default branch (the one `origin/HEAD` points to). If there is no remote or the fetch fails, branch from the local default branch and say so. Never commit on or push to the default branch. If you are already on this task's branch, stay on it. The only exception is the root commit of a repo with no commits yet.
+2. **Checks.** On the branch, run all tests, lint and checks. Where the project has a test setup, new logic and bug fixes get their tests written first; `dex-tdd`, when on, adds a pause after each failing test. Red steps inside that loop are expected. This gate judges the finished work: anything still red stops here.
+3. **Independent review.** Once checks pass, start one reviewer subagent on a different model from the one that wrote the change, with a fresh context: only the diff against the default branch, `AGENTS.md` and one line of intent. It lists concrete problems, edits nothing and starts no agents. Verify its findings, suggest "fix" or "reject" for each with a reason, and wait. After any fix, run all of gate 2 again, and repeat this review if the fix changed logic or rules. Every change gets this review except typo-level ones; skipping it otherwise needs the user's yes. Without subagents, ask the user to run the review in a new session on another model. A self-review does not count.
+4. **Push and pull request.** When the user asks to push, confirm with `git branch --show-current` that you are not on the default branch, then push the branch only. Ask before opening a pull request.
+5. **Merge.** Report each gate as passed, failed or skipped, with its evidence. Suggest merge or hold, then ask. The user decides: merge only through a pull request, after a clear yes for that one. Ask before deleting the branch.
 
 ## Git
 

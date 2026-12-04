@@ -16,7 +16,7 @@ for f in skills/*/SKILL.md; do n=$(basename "$(dirname "$f")"); head -1 "$f" | g
 
 ## Rules
 
-- Keep each skill short and in plain language. Add a rule only after an agent actually gets something wrong without it.
+- Keep each skill short and in plain language. Add a rule only after an agent actually gets something wrong without it, or when the owner asks for it.
 - This repo may be public: no private details, secrets or other people's text copied in.
 - Adding, renaming or removing a skill updates `README.md` in the same commit.
 - Explain new terms in one sentence; the point of this repo is learning.
