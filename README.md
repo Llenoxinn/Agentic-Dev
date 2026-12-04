@@ -13,6 +13,20 @@ A learning repo for agentic development: small, personal agent skills that I cal
 
 Typical use: `/dex-init` once in a new repo. In later sessions, `/dex-flow` first, then add `/dex-tdd` for logic and bug fixes, or `/dex-orchestrate` for work with several parts.
 
+## Keywords
+
+Start a message with one of these. They work while `/dex-flow` is on, or in a repo whose `AGENTS.md` has rule W10.
+
+| Keyword | Runs | Stops before |
+|---|---|---|
+| `dex commit` | Branch if on the default one, checks, atomic commits | Pushing |
+| `dex push` | `dex commit`, then the independent review, then push the branch | Opening a pull request |
+| `dex pr` | `dex push`, then fill in the pull request with two models and submit it | Merging |
+| `dex ship` | `dex pr`, then merge with a merge commit and update the local default branch | Deleting the branch |
+| `dex wrap` | Devlog entry, then each item as done, skipped or blocked | Any git action |
+
+A failed check or a review finding stops the run. None of them force-pushes, deletes a branch, releases or deploys.
+
 ## Install (Windows)
 
 Each skill folder is linked into the tool's skills folder, so the copy in this repo is the only one to edit. Run in PowerShell from the repo root:
