@@ -22,7 +22,7 @@ Start a message with one of these. They work while `/dex-flow` is on, or in a re
 | `dex commit` | Branch if on the default one, checks, atomic commits | Pushing |
 | `dex push` | `dex commit`, then the independent review, then push the branch | Opening a pull request |
 | `dex pr` | `dex push`, then fill in the pull request with two models and submit it | Merging |
-| `dex ship` | `dex pr`, then merge with a merge commit and update the local default branch | Deleting the branch |
+| `dex ship` | `dex pr`, then merge with a merge commit without deleting the branch (stop first if the repo auto-deletes merged branches) and update the local default branch | Deleting the branch |
 | `dex wrap` | Devlog entry, then each item as done, skipped or blocked | Any git action |
 
 A failed check or a review finding stops the run. None of them force-pushes, deletes a branch, releases or deploys.
