@@ -1,5 +1,12 @@
 # Devlog
 
+## 2026-12-04, afternoon (Claude Sonnet 5.5)
+
+- **Done:** added branch, checks, independent review and user-approved merge gates to `dex-flow` and to the `dex-init` template (W9, G7-G9), on branch `feat/branch-pr-gates`.
+- **Stopped at:** branch not merged. `dex-tdd` practice still paused in `practice/rps` (uncommitted).
+- **Open:** independent review findings, pull request and merge are the user's call.
+- **Next:** decide on the review findings, then the pull request.
+
 ## 2026-12-04, midday (Claude Sonnet 5.5)
 
 - **Done:** first real use of `dex-init` produced a thin `AGENTS.md`. Rewrote it to fill a full template (`skills/dex-init/template.md`: M1-M3, W1-W8, G1-G6, project rules).
