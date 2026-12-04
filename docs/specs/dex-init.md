@@ -9,13 +9,14 @@ Calling `/dex-init` in a repo produces a comprehensive, accurate `AGENTS.md` in 
 1. Reads the repo first (README, manifest files, folder layout, existing agent files, git log) and does not ask what it can find there.
 2. Asks only what it cannot find, one question at a time, each with a recommended answer, at most 5.
 3. Shows the draft and waits for "go" before writing.
-4. The draft fills `skills/dex-init/template.md`: project paragraph, commands, model rules M1-M3, workflow rules W1-W9, git rules G1-G10 and detailed project rules. No length limit.
+4. The draft fills `skills/dex-init/template.md`: project paragraph, commands, model rules M1-M3, workflow rules W1-W9, git rules G1-G11 and detailed project rules. No length limit.
 5. Every template rule is kept and made specific to the repo, even where `dex-flow` says the same.
 6. A command is listed as working only if it was run. Otherwise it is marked "not verified".
 7. Also creates `CLAUDE.md` (a pointer to `AGENTS.md`) and `docs/devlog.md`, if missing.
 8. If `AGENTS.md` or `CLAUDE.md` already exists, it proposes changes as a diff and never overwrites.
 9. Commits nothing.
 10. For GitHub repos, proposes short issue forms, a pull request template and a contributing guide from `skills/dex-init/github/`, and asks who creates the missing labels.
+11. Keeps agent files local: ignored outside `.gitignore` and never committed.
 
 ## Changed after first use
 

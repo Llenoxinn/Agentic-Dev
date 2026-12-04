@@ -83,6 +83,7 @@ Ask the same question before creating or changing labels. Search open and closed
 - Keep structural changes (refactor, rename) in separate commits from behavior changes.
 - Conventional Commits: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`.
 - Commit only after green checks, in a command that stops on failure (`&&` in bash, `if ($?)` in Windows PowerShell 5.1).
+- Agent files (`AGENTS.md`, `CLAUDE.md`, `.remember/`, agent folders, `docs/devlog.md`) stay local: never commit them or name them in `.gitignore`; ignore them in `~/.config/git/ignore` or `.git/info/exclude`. Add no tool attribution or co-author trailers.
 - No secrets, keys or `.env` files. No build output, and no binary over 1 MB without asking. Check `git status` first.
 - Never push, force-push, merge, tag, release or deploy unless asked in this conversation.
 
