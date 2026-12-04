@@ -14,7 +14,7 @@ First read the repo and show me one plan covering the steps below. Change nothin
 5. GitHub. Propose the dex-init issue forms, pull request template and CONTRIBUTING.md, replacing older templates only as shown in the diff. List missing standard labels and ask me: "Should I create these, or will you?"
 6. Report only: old commits that contain agent files, and commit messages with AI or co-author trailers. Do not rewrite history unless I ask.
 7. Commit atomically with Conventional Commits, run the checks, get the independent review on a different model, show me its findings with a suggestion for each, and wait.
-8. When I have decided, push the branch only. Fill the pull request template with the second model's check, and ask me: "Should I submit this, or will you?"
+8. Push the branch only after I say "push". Then fill the pull request template with the second model's check, and ask me: "Should I submit this, or will you?"
 9. Never merge without my yes. Before any merge, pull or branch switch that would apply the untracking commit, tell me that it can delete the local files, and restore them from the backup afterward.
 
 Finish with a list of each step as done, skipped (why) or blocked (on what).
