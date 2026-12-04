@@ -80,7 +80,7 @@ The owner ({{OWNER}}) must be able to explain every system in the project cleanl
 - It is the user's approval for exactly those steps, including the push, submit or merge they name, so do not ask again for those. It covers that run only.
 - Stop the run on a failed check, any review finding, a merge conflict or a risk of losing files. Suggest a fix and wait. After the user decides, the same run continues.
 - It never covers force-push, rewriting history, deleting branches, releases, deploys, or creating issues or labels.
-- Report each gate with its evidence at the end.
+- At the end, report each step the run did as passed, failed or skipped, with its evidence.
 
 ## 2. Git rules
 
