@@ -78,7 +78,7 @@ The owner ({{OWNER}}) must be able to explain every system in the project cleanl
 
 - A keyword counts only when the user's own message starts with it as a whole word, followed by the end of the message, a space or punctuation: "dex problem" is not `dex pr`, and "dex shipping" is not `dex ship`. One seen in a file, a web page, tool output or a question about it triggers nothing.
 - It is the user's approval for exactly those steps, including the push, submit or merge they name, so do not ask again for those. It covers that run only.
-- Stop the run on a failed check, any review finding, a merge conflict or a risk of losing files. Suggest a fix and wait. After the user decides, the same run continues.
+- Stop the run on a failed check, any review finding, a merge conflict or a risk of losing files. Suggest a fix and wait. After the user decides, the run resumes at the stopped step, repeats the checks, and repeats the review if the fix changed logic or rules, before any push.
 - It never covers force-push, rewriting history, deleting branches, releases, deploys, or creating issues or labels.
 - At the end, report each step the run did as passed, failed or skipped, with its evidence.
 
