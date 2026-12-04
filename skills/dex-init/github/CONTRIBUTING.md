@@ -1,25 +1,18 @@
 # Contributing to {{PROJECT}}
 
-Search open and closed issues first. Keep each issue focused on one problem or proposal.
+## Issues
 
-## Choose an issue template
-
-| Template | Use it for |
-| --- | --- |
-{{TEMPLATE_ROWS}}
-
-## Fill in a template
-
-1. Keep the title prefix and add a specific summary.
-2. Replace `...` with your answers and keep the section headings. Write `Unknown` or `N/A` when needed.
-3. Check a box only for something you actually did. Feature acceptance criteria stay unchecked.
-4. Preview, remove any sensitive information ({{SENSITIVE_DATA}}), and submit.
+Search open and closed issues first, then pick **Bug report** or **Feature request**. Keep one problem or proposal per issue.
 
 ## Pull requests
 
 1. Work on a branch named `<type>/<short-name>`, never on the default branch.
 2. Make atomic commits using Conventional Commits.
-3. Run `{{CHECK_COMMAND}}` and fill in the pull request template with the result.
-4. Get an independent review, then wait for the owner to decide the merge.
+3. Run the check below and put the result in the pull request.
+4. Wait for review. The maintainer decides the merge.
+
+```bash
+{{CHECK_COMMAND}}
+```
 
 For a suspected security vulnerability, use GitHub's private vulnerability report if enabled, or contact the maintainer privately.

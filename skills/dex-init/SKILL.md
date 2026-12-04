@@ -46,7 +46,7 @@ Never overwrite an existing `AGENTS.md` or `CLAUDE.md`: apply only the approved 
 
 For a repo with a GitHub remote, or when the user wants one:
 
-1. Propose `.github/` files from this skill's [github](github) folder: `ISSUE_TEMPLATE/bug_report.md`, `ISSUE_TEMPLATE/feature_request.md`, `ISSUE_TEMPLATE/visual_ui_bug.md` (only if the project has an interface), `pull_request_template.md` and `CONTRIBUTING.md`. Replace every `{{...}}` from the repo. Never overwrite an existing file: show a diff.
+1. Propose `.github/` files from this skill's [github](github) folder: `ISSUE_TEMPLATE/1-bug.yml`, `ISSUE_TEMPLATE/2-feature.yml`, `ISSUE_TEMPLATE/config.yml`, `pull_request_template.md` and `CONTRIBUTING.md`. Replace `{{PROJECT}}` with the project name, `{{CHECK_COMMAND}}` with the real test or check command from `AGENTS.md`, and `{{SENSITIVE_DATA}}` with what must never be posted (secrets, keys, personal data and anything specific to this repo). If the repo has older templates that these replace, show their removal in the diff. Never overwrite an existing file: show a diff.
 2. Compare the repo's labels (`gh label list`) with [github/labels.md](github/labels.md) and show which would be added.
 3. Wait for "go" on the files. For the labels, ask: "Should I create these, or will you?"
 

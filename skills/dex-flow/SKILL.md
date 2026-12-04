@@ -69,7 +69,7 @@ Pass each gate before starting the next.
 
 These templates are hard to fill in well, so two models do it together:
 
-1. The model that did the work drafts the body from the repo's template in `.github/`, using only the diff, command output and the conversation.
+1. The model that did the work drafts the body from the repo's template in `.github/` (for a `.yml` issue form, use its field labels as headings), using only the diff, command output and the conversation.
 2. A cheaper reviewer on a different model, with a fresh context, checks every field against that evidence and returns corrections. The gate 3 review can do this in the same run.
 3. The author applies the corrections. Write `Unknown` or `N/A` instead of guessing. Tick a box only for something actually done. Keep every required section.
 4. Pick labels from the ones that exist in the repo.
