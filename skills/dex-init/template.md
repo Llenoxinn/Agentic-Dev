@@ -44,7 +44,7 @@ Read this whole file before doing anything. It applies to every agent and tool (
 At the end of a task, propose up to 3 scope improvements (additions or cuts). Each must say why, with evidence ({{EVIDENCE_SOURCES}}), and roughly how big it is. Do not build them unless asked.
 
 **W5. Fresh-eyes review by a cheap subagent.**
-The user authorises this standing rule. After any change that touches {{RISKY_AREAS}}, or more than one doc, start a subagent with the cheapest available model and minimal context: give it only the diff (`git diff` or the changed files), this `AGENTS.md`, and one line of intent. Ask it to list concrete problems (bugs, rule violations, missing tests, {{PROJECT_FAILURE_MODES}}) and not to edit files. Then fix or explicitly reject each finding, with a reason. The reviewer does not apply W5 to itself (no recursive reviews). Skip for typo-level edits.
+The user authorises this standing rule. After any change that touches {{RISKY_AREAS}}, or more than one doc, and once checks pass, start a subagent with the cheapest available model that is not the one that wrote the change, with a fresh and minimal context: give it only the diff (`git diff` or the changed files), this `AGENTS.md`, and one line of intent. Ask it to list concrete problems (bugs, rule violations, missing tests, {{PROJECT_FAILURE_MODES}}) and not to edit files. Then verify each finding, suggest "fix" or "reject" with a reason, and wait for the user's choice (W9). The reviewer does not apply W5 to itself (no recursive reviews). Without subagents, ask the user to run the review in a new session on another model; a self-review does not count. Skip for typo-level edits.
 
 **W6. Let the user grill the plan.**
 For design or planning work, offer to run the `grilling` skill (or ask a short set of hard questions yourself) so the user can stress-test the decision before it is built. Before offering any option, check it against the actual mechanism ({{REAL_MECHANISMS}}). Do not offer options you have not verified work in {{STACK}}.
@@ -61,14 +61,21 @@ The owner ({{OWNER}}) must be able to explain every system in the project cleanl
 - After a milestone: a short walkthrough of what was built and how to run and try it. Explain new {{DOMAIN}} terms in one sentence each.
 - End of every session: add an entry at the top of `docs/devlog.md` (date, model used, what was done, where it stopped, open decisions, next step) so work can resume after a long break.
 
+**W9. Fixed steps, user's choices.**
+- Run the steps in these rules in the same order every time, and pass each check before the next step.
+- When a choice comes up that the user has not already told you to make, give one suggestion with its reason, then wait. Do not decide it yourself.
+
 ## 2. Git rules
 
 - **G1. Atomic commits.** Each commit does one thing and leaves the project {{GREEN_STATE}}. Split unrelated docs, repo config (`.gitignore`), refactors and features into separate commits, including on initial repo bootstrap (`root-commit`). Litmus test: if the commit subject needs commas or `and` to list unrelated artifacts, split the commit. Exception: a code change and the doc update it requires (or a rule change and its `docs/devlog.md` entry) go in the same commit.
 - **G2. Conventional Commits.** `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`, with an optional scope, e.g. {{COMMIT_EXAMPLES}}.
 - **G3. No bulky files.** Never commit {{NEVER_COMMIT}}, editor crash logs, or any single binary > 1 MB without asking. {{LIGHT_ALTERNATIVES}} Check `git status` and `.gitignore` before every commit.
 - **G4. No secrets.** No API keys, signing keystores, or `.env` files.
-- **G5. Never push on your own.** `git push` (and force-push, tags, releases, deploys) only when the user asks in the current conversation. Committing locally is fine.
+- **G5. Never push on your own.** `git push` (and force-push, merges, tags, releases, deploys) only when the user asks in the current conversation. Committing locally is fine.
 - **G6. Commit only after green checks.** Run `git commit` only in a command that stops on failure (`&&` in bash, `if ($?)` in Windows PowerShell 5.1) after {{CHECKS}}. Never chain a commit after `;`, where it runs even if the check before it failed.
+- **G7. Work on a branch, never on the default branch.** In a new workspace or on a new task, before the first edit, create `<type>/<short-name>` from the up-to-date default branch, e.g. {{BRANCH_EXAMPLES}}. Never commit on or push to the default branch. A repo with no commits yet gets its root commit first.
+- **G8. Gates before a pull request.** On the branch, in order: (1) {{CHECKS}} pass, with new logic and bug fixes covered by tests written first where the project has a test setup; (2) the independent review in W5 is done and every finding has the user's choice; (3) checks pass again after any fix. When the user asks to push, push the branch only. Ask before opening a pull request.
+- **G9. The user merges.** Report each gate as passed, failed or skipped, with its evidence. Suggest merge or hold, then ask. Merge only after a clear yes for that pull request. Ask before deleting the branch.
 
 ## 3. Project rules
 
