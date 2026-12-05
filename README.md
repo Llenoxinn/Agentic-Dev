@@ -59,7 +59,7 @@ Paste [this prompt](prompts/update-project.md) into a session in any project to 
 
 ## Local-only agent files
 
-`AGENTS.md`, `CLAUDE.md`, `.remember/`, agent folders and `docs/devlog.md` are kept out of commits by the global ignore file, `~/.config/git/ignore`, so no repo's `.gitignore` has to name them. They are not backed up on GitHub, and `git clean -x` deletes them. Ignoring does not untrack files already committed or remove them from history.
+`AGENTS.md`, `CLAUDE.md`, `.remember/`, agent folders and `docs/devlog.md` are kept out of commits by the global ignore file, `~/.config/git/ignore`, so no repo's `.gitignore` has to name them. They are not backed up on GitHub, and `git clean -x` deletes them. Ignoring does not untrack files already committed or remove them from history. New worktrees (such as Orca workspaces) get copies through a `post-checkout` hook that `dex-init` installs from [skills/dex-init/hooks](skills/dex-init/hooks/post-checkout); the copies do not sync back.
 
 ## Orchestrator tiers
 

@@ -44,6 +44,8 @@ Never overwrite an existing `AGENTS.md` or `CLAUDE.md`: apply only the approved 
 
 **Keep these files local.** Before writing them, make sure they are ignored by `~/.config/git/ignore` or `.git/info/exclude`, and confirm with `git check-ignore -v AGENTS.md`. Do not list them in `.gitignore`. If `.gitignore` already names them, or git already tracks them, show the cleanup and wait: back the files up outside the repo, then untrack with `git rm --cached`. Warn that pulling or switching to a commit that removes a tracked file can delete the local copy, so restore from the backup afterward, and that old commits still contain the files. Never rewrite history unless the user asks.
 
+**Make new worktrees get them.** A linked worktree, such as an Orca workspace, only receives tracked files, so local-only files would be missing there. Install [hooks/post-checkout](hooks/post-checkout) as `.git/hooks/post-checkout` in the main checkout: write it with CRs removed (`tr -d ''`) and make it executable. If a `post-checkout` hook already exists, show how it would be appended and wait; never replace it. Run [hooks/test-post-checkout.sh](hooks/test-post-checkout.sh) with `sh` to check the hook. For worktrees that already exist, run `sh <main-checkout>/.git/hooks/post-checkout --now` inside each one. The hook copies and never overwrites, so a copy goes stale if either side is edited later. Report that, and that git does not run hooks it did not install in a fresh clone.
+
 ## 6. GitHub templates and labels
 
 For a repo with a GitHub remote, or when the user wants one:
