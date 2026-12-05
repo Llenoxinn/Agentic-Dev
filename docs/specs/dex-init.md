@@ -17,6 +17,7 @@ Calling `/dex-init` in a repo produces a comprehensive, accurate `AGENTS.md` in 
 9. Commits nothing.
 10. For GitHub repos, proposes short issue forms, a pull request template and a contributing guide from `skills/dex-init/github/`, and asks who creates the missing labels.
 11. Keeps agent files local: ignored outside `.gitignore` and never committed.
+12. Installs `hooks/post-checkout` so new worktrees receive the local files, without overwriting, and offers a one-time sync for existing worktrees.
 
 ## Changed after first use
 
